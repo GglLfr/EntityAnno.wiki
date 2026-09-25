@@ -47,5 +47,15 @@ That is to say, each <img height="24" align="top" alt="duo" src="https://github.
 
 This is the difference between "entity" and "type," and they're related in the sense that types are common properties shared by entities that otherwise have independent states.
 
+Some non-exhaustive class examples:
+| Type | Entity |
+|------|--------|
+| `Block` | `Building` |
+| `ItemTurret` | `ItemTurretBuild` |
+| `UnitType` | `UnitEntity`, `MechUnit`, `LegsUnit`, etc. |
+| `BasicBulletType`, `LaserBulletType`, etc. | `Bullet` |
+| `Weather` | `WeatherState` |
+| `Effect` | `EffectState` |
+
 > [!TIP]
 > It is completely okay to not be instantly able to tell the difference of entities and types right away. It will start making sense as you code your mod more and more.
