@@ -58,4 +58,4 @@ Some non-exhaustive class examples:
 | `Effect` | `EffectState` |
 
 > [!TIP]
-> It is completely okay to not be instantly able to tell the difference of entities and types right away. It will start making sense as you code your mod more and more.
+> It is completely okay to not be instantly able to tell the difference between entities and types right away. It will start making sense as you code your mod more and more.
