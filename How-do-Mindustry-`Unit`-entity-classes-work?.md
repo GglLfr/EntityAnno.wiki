@@ -1,0 +1,28 @@
+Take a look at Mindustry's [`UnitTypes`](https://github.com/Anuken/Mindustry/blob/067c720a8817c1c9fb586c03898a7d948caaed56/core/src/mindustry/content/UnitTypes.java#L31-L95), which is where all unit types are defined. You will find something quite interesting:
+
+> ```java
+> //mech
+> public static @EntityDef({Unitc.class, Mechc.class}) UnitType mace, dagger, crawler, fortress, scepter, reign, vela;
+> 
+> //legs
+> public static @EntityDef({Unitc.class, Legsc.class}) UnitType corvus, atrax,
+> merui, cleroi, anthicus,
+> tecta, collaris;
+> ```
+
+If you've ever done (H)JSON modding, most likely you've written `type: mech` and `type: legs` (more definitions [here](https://github.com/Anuken/Mindustry/blob/067c720a8817c1c9fb586c03898a7d948caaed56/core/src/mindustry/mod/ContentParser.java#L886-L901)) to make mech and legs units.
+
+Similarly in JS modding, this is done by setting `constructor` field to `() => MechUnit.create()` and `() => LegsUnit.create()`, or some `EntityMapping` shenanigans to create custom unit classes.
+
+Notice that, however, **none of these** are present in _Vanilla code's_ `UnitTypes.java` source code. There is no setting `type` nor `constructor`. If you don't believe me, be my guest and Ctrl+F "constructor" in the code and ponder about the "0 matches" shown in your search bar. Instead, the only things remotely close to the notion of "mech units" and "legs units" are these funny-looking code:
+> ```java
+> //mech
+> ... @EntityDef({Unitc.class, Mechc.class}) ...
+>
+> //legs
+> ... @EntityDef({Unitc.class, Legsc.class}) ...
+> ```
+
+This `@EntityDef` thing is exactly that—it _**def**ines_ the _**entity** components_ used by the `UnitType`s in the game. Yes, these are some big words especially if you've just started Java modding or even programming Java in general; _please_ bear with me. We will walk these through and hopefully by the end of this guide you will have some knowledge of
+- how Mindustry's unit entity classes work; and
+- how to use and create these yourself to your liking.
