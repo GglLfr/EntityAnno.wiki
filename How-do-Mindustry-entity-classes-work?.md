@@ -1,3 +1,4 @@
+# Preamble
 Take a look at Mindustry's [`UnitTypes`](https://github.com/Anuken/Mindustry/blob/067c720a8817c1c9fb586c03898a7d948caaed56/core/src/mindustry/content/UnitTypes.java#L31-L95), which is where all unit types are defined. You will find something quite interesting:
 
 > ```java
@@ -26,3 +27,16 @@ Notice that, however, **none of these** are present in _Vanilla code's_ `UnitTyp
 This `@EntityDef` thing is exactly that—it _**def**ines_ the _**entity** components_ used by the `UnitType`s in the game. Yes, these are some big words especially if you've just started Java modding or even programming Java in general; _please_ bear with me. We will walk these through and hopefully by the end of this guide you will have some knowledge of
 - how Mindustry's unit entity classes work; and
 - how to use and create these yourself to your liking.
+
+# The "Entity"
+> [!TIP]
+> This section is not exclusive to Java—in fact, there is an entire paradigm often used in game development called [Entity Component System](https://en.wikipedia.org/wiki/Entity_component_system), or ECS for short.
+> 
+> Mindustry does not *actually* do "true" ECS, but it uses a design that is loosely based on it. Hence, many concepts from ECS will be brought over here. If you're an aspiring game developer, give ECS a good read!
+
+> [!NOTE]
+> Skip this section if you're already knowledgeable about "entity" vs "type" (e.g., `Building` vs `Block`, `Unit` vs `UnitType`).
+
+First and foremost, we need to clarify what an "entity" even is. Consider a <img height="1em" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />,
+
+
