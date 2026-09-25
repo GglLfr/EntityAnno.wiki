@@ -26,6 +26,7 @@ Notice that, however, **none of these** are present in _Vanilla code's_ `UnitTyp
 
 This `@EntityDef` thing is exactly that—it _**def**ines_ the _**entity** components_ used by the `UnitType`s in the game. Yes, these are some big words especially if you've just started Java modding or even programming Java in general; _please_ bear with me. We will walk these through and hopefully by the end of this guide you will have some knowledge of
 - how Mindustry's unit entity classes work; and
+- 
 - how to use and create these yourself to your liking.
 
 # The "Entity"
