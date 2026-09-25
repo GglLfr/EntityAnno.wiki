@@ -37,6 +37,15 @@ This `@EntityDef` thing is exactly that—it _**def**ines_ the _**entity** compo
 > [!NOTE]
 > Skip this section if you're already knowledgeable about "entity" vs "type" (e.g., `Building` vs `Block`, `Unit` vs `UnitType`).
 
-First and foremost, we need to clarify what an "entity" even is. Consider a <img height="1em" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />,
+First and foremost, we need to clarify what an "entity" even is.
 
+Consider a block of <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />. You place one near your core, another behind your walls, and maybe another one in the launch zone waiting for imminent instant destruction. Notice that each <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />s has its own "mind;" they can rotate independently of each other, shoot at their own targets, have their own individual health and ammo, and so on.
 
+That is to say, each <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" /> that you placed is its own "entity," i.e. a **stateful construct** that live in the world of Mindustry. When you place a <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />, a new `Building` entity is created to hold the state of the block that you just placed. When you break the <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />, or when it gets destroyed by enemies, the entity of that block is erased from the world. This ensures that all <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" /> blocks are unique and different from each other...
+
+...or are they really? Notice that, even though they're separate entities with their own states, they're all <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />! Same maximum health, same ammo kinds, same tile size, so on and so forth. This is what a "type" is; a **stateless construct** that doesn't directly live in the world of Mindustry, but are often used as a common property for multiple entities.
+
+This is the difference between "entity" and "type," and they're related in the sense that types are common properties shared by entities that otherwise have independent states.
+
+> [!TIP]
+> It is completely okay to not be instantly able to tell the difference of entities and types right away. It will start making sense as you code your mod more and more.
