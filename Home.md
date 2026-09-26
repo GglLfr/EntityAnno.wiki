@@ -7,4 +7,4 @@ You don't necessarily need to know all of these information just to use EntityAn
 > [!NOTE]
 > If you don't really care about that, read the N-th (TODO) link straight away:
 
-### 1. [How do Mindustry `Unit` entity classes work?](./How-do-Mindustry-entity-classes-work%3F)
+### 1. [Constructs-of-the-game-objects](./Constructs-of-the-game-objects)
