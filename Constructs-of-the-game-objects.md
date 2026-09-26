@@ -74,7 +74,7 @@ Some non-exhaustive class examples:
 > 
 > Minimal familiarity with Java syntax and the concept of `class`es is required.
 > 
-> The first half of this section is a prerequisite which is about inheritance; if you're already comfortable with that and are knowledgeable about how type and entity `class`es are written (at least in `Block`s), skip to [this](#Composition-by-Inheritance) section.
+> The first half of this section is a prerequisite which is about inheritance; if you're already comfortable with that and are knowledgeable about how type and entity `class`es are written (at least in `Block`s), skip to [this](#composition-by-inheritance) section.
 
 Now that we know what entities are, let's inspect them more.
 
@@ -173,3 +173,46 @@ Up until this point, this specific usage of inheritance is, in fact, _exactly_ h
 
 ### Composition by Inheritance
 
+Inheritance is already covered, i.e., an "*is a*" relation. Think of composition as a "*has a*" relation. Mindustry actually uses composition everywhere. The pattern isn't really obvious in **block** entities, but it is in **unit** entities. More specifically, every unit entity (and by extension, all entities) actually store their states and behave according to their "components" list.
+| Unit type | Unit entity components |
+|-----------|------------------------|
+| <img height="24" align="top" alt="flare" src="https://github.com/user-attachments/assets/184f4795-31ed-4180-8e57-63e3bb0dbf4a" /> <img height="24" align="top" alt="horizon" src="https://github.com/user-attachments/assets/ca970f4a-5f6e-4307-af00-f6ee016f4680" /> <img height="24" align="top" alt="zenith" src="https://github.com/user-attachments/assets/e99dfb49-cfee-4501-88d8-d6b32d635e3a" /> <img height="24" align="top" alt="antumbra" src="https://github.com/user-attachments/assets/0de11f86-676b-4c9c-a062-5b146cb054e4" /> <img height="24" align="top" alt="eclipse" src="https://github.com/user-attachments/assets/9485724f-dcf5-4213-a761-4e418e7fc09e" /> | Has **unit** component |
+| <img height="24" align="top" alt="dagger" src="https://github.com/user-attachments/assets/ffa36dac-4094-469d-9e8e-3ff7b7c8e30d" /> <img height="24" align="top" alt="mace" src="https://github.com/user-attachments/assets/0128825a-a484-487b-aa15-fe13e09c0815" /> <img height="24" align="top" alt="fortress" src="https://github.com/user-attachments/assets/b32f2d83-6a74-4a82-8d5e-fdb6e850ddba" /> <img height="24" align="top" alt="scepter" src="https://github.com/user-attachments/assets/d5d961eb-b5b7-4b00-8e7f-b92c0d29bc16" /> <img height="24" align="top" alt="reign" src="https://github.com/user-attachments/assets/3baf84b5-8d8e-4c85-809d-fe83af99207a" /> | Has **unit** + **mech** components |
+| <img height="24" align="top" alt="merui" src="https://github.com/user-attachments/assets/5de609a4-a8d1-45c2-80ef-e736d4dc4efb" /> <img height="24" align="top" alt="cleroi" src="https://github.com/user-attachments/assets/86ba4f46-0e1b-4348-9b02-040d1abfa6fd" /> <img height="24" align="top" alt="anthicus" src="https://github.com/user-attachments/assets/0d16020b-f50b-48e4-a8e9-215178a30831" /> | Has **unit** + **naval** compoents |
+
+As previously stated, entities are **stateful constructs**, and these states and behaviors are defined by the list of "components" they have. Notice that all entities listed in the table above have **unit** components; this is simply because unit entities are just entities that have the **unit** component. Similarly, block entities are just entities that have the **building** component, and bullet entities are just entities that have the **bullet** component.
+
+Mindustry does some mixes and matches with a fairly large amount of component definitions, combining many of them to **generate** entity `class`es to the game's liking. This brings us back to the preamble:
+> ```java
+> //mech
+> ... @EntityDef({Unitc.class, Mechc.class}) ...
+>
+> //legs
+> ... @EntityDef({Unitc.class, Legsc.class}) ...
+> ```
+
+What `@EntityDef` does is generate these entity classes
+```java
+//MechUnit.java, generated from @EntityDef({Unitc.class, Mechc.class})
+public class MechUnit extends Unit implements Unitc, Mechc, ... { /* ... */ }
+
+//LegsUnit.java, generated from @EntityDef({Unitc.class, Legsc.class})
+public class LegsUnit extends Unit implements Unitc, Legsc, ... { /* ... */ }
+```
+and assign them automatically to the specific `UnitType` fields that requested to generate the entity classes in the first place—specifically, it sets their `constructor` field to `MechUnit::create` and `LegsUnit::create` respectively.
+
+> [!NOTE]
+> "**Generate**" here refers to source files generation. Yes, the `MechUnit` and `LegsUnit` (and others) classes are generated via compile-time. You won't find the source for these classes anywhere in Mindustry's GitHub—you _will_, however, be able to find `UnitComp`, `MechComp`, and `LegsComp`. This will be explained in detail in the next section about using EntityAnno.
+
+This is also where inheritance comes into play. Notice that
+- `MechUnit` has
+  - the **unit** component, because it **implements** `Unitc`;
+  - the **mech** component, because it **implements** `Mechc`; and
+- `LegsUnit` has
+  - the **unit** component, because it **implements** `Unitc`;
+  - the **legs** component, because it **implements** `Legsc`.
+
+> [!TIP]
+> The phrase "**implements** _[`interface`]_" is basically the same with "**inherits** _[`class`]_" for our purposes. The only difference is "**inherit**" is used for `class`es, while "**implement**" is used for `interface`s.
+> 
+> It is beneficial to understand how Java `interface`s work.
