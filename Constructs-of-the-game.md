@@ -1,6 +1,7 @@
 > [!IMPORTANT]
-> This page assumes you possess some minimal degree of knowledge of Java modding. If you don't, refer to these previous articles **`(TODO)`**:
-> - **`(TODO)`**
+> This page assumes you possess some minimal degree of knowledge of Java modding. If you don't, refer to these articles **`(TODO)`**:
+> - Setting up a Mindustry Java mod **`(TODO)`**
+> - Java core concepts **`(TODO)`**
 
 # Preamble
 Take a look at Mindustry's [`UnitTypes`](https://github.com/Anuken/Mindustry/blob/067c720a8817c1c9fb586c03898a7d948caaed56/core/src/mindustry/content/UnitTypes.java#L31-L95), which is where all unit types are defined. You will find something quite interesting:
@@ -29,7 +30,8 @@ Notice that, however, **none of these** are present in _Vanilla code's_ `UnitTyp
 > ```
 
 This `@EntityDef` thing is exactly that—it _**def**ines_ the _**entity** components_ used by the `UnitType`s in the game. Yes, these are some big words especially if you've just started Java modding or even programming Java in general; _please_ bear with me. We will walk these through and hopefully by the end of this guide you will have some knowledge of
-- how Mindustry's unit entity classes work; and
+- general Mindustry code structures;
+- how Mindustry's block/unit/etc. type and entity classes work; and
 - the general idea of how you can apply this for your mod.
 
 # The "Entity"
@@ -45,7 +47,7 @@ First and foremost, we need to clarify what an "entity" even is.
 
 Consider <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />. You place one near your core, another behind your walls, and maybe another one in the launch zone waiting for imminent instant destruction. Notice that each <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" /> has its own "mind;" they can rotate independently with each other, shoot at their own targets, have their own individual health and ammo, and so on.
 
-That is to say, each <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" /> that you placed is its own "entity," i.e. a **stateful construct** that live in the game instance. When you place a <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />, a new `Building` entity is created to hold the state of the block that you just placed. When you break the <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />, or when it gets destroyed by enemies, the entity of that block is erased from the game instance. This ensures that all <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" /> blocks are unique and different from each other...
+That is to say, each <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" /> that you placed is its own "entity," i.e. a **stateful construct** that live in the game map. When you place a <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />, a new `Building` entity is created to hold the state of the block that you just placed. When you break the <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />, or when it gets destroyed by enemies, the entity of that block is erased from the game map. This ensures that all <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" /> blocks are unique and different from each other...
 
 ...or are they really? Notice that, even though they're separate entities with their own states, they're all <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />! Same maximum health, same ammo kinds, same tile size, so on and so forth. This is what a "type" is; a **stateless construct** that doesn't directly live in the world of Mindustry, but is often used as a common property for multiple entities.
 
@@ -66,7 +68,9 @@ Some non-exhaustive class examples:
 
 # The "Component"
 > [!NOTE]
-> This section marks where things start getting more technical. Even though "component" is an integral part of ECS, Mindustry diverges from traditional ECS approach significantly. This article deliberately steers in the direction of how things are done in Mindustry.
+> This section marks where things start getting more lengthy and technical. Even though "component" is an integral part of ECS, Mindustry diverges from traditional ECS approach significantly. This article deliberately steers in the direction of how things are done in Mindustry.
+> 
+> Minimal familiarity with Java syntax and the concept of `class`es is required.
 
 Now that we know what entities are, let's inspect them more.
 
@@ -75,3 +79,79 @@ Imagine a simple map, with your <img height="24" align="top" alt="core" src="htt
   - <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" /> and <img height="24" align="top" alt="image" src="https://github.com/user-attachments/assets/2b98ed20-2d90-419a-b2d3-191f4f87bdb6" /> can shoot bullets and be controlled by the player;
 - <img height="24" align="top" alt="dagger" src="https://github.com/user-attachments/assets/09dd364e-4971-40e4-8a32-6ab08d9efa68" /> and <img height="24" align="top" alt="flare" src="https://github.com/user-attachments/assets/060aa0b8-58c8-4e53-8c85-6ffdfa432cab" /> are mobile combat entities (albeit they maneuver differently; one walks while the other flies); and
 - the bullets are ephemeral entities that damage other entities in opposing teams.
+
+If you thought
+
+> Well, this just means the **buildings** share the same type, just like the **units** and **bullets** as listed above.
+
+then you would be correct, _to some degree_. To visualize and walk you through what Mindustry precisely does, let us
+
+## Imagine developing Mindustry from scratch
+
+In terms of type and entity `class`es, how would you program the behavior of our hypothetical scenario described earlier? For our purposes, the following code blocks are *pseudocode*, i.e., they're just imaginary code that we assume "just works" to get the point across.
+
+Firstly, let's do the most basic and naïve approach of implementing entities by
+
+### Writing type-entity class pair for everything
+
+This would look similarly to
+```java
+//CoreBlock.java
+public class CoreBlock{
+    //some common properties like tile size, max health, max item capacity, etc.
+
+    public class CoreEntity{
+        //some individual properties like tile position, current health, current item amount, etc.
+    }
+}
+```
+and the same for the turret blocks, i.e. `class ItemTurretBlock` and `class ItemTurretEntity`. Same goes for mech units and flying units. Same goes for bullets, and you've most likely seen just how many bullet variants there are.
+
+You can probably imagine how tedious this would get. It's not exactly efficient to write duplicated code for multiple things whose types share some common fields; e.g., all blocks have `size` and `health`, all units have `weapons`, all bullets have `damage`, so on and so forth. Is this really the best way of doing it?
+
+**Thankfully, no!** Since we're programming with Java, we refer to the paradigm of [Object-Oriented Programming](https://en.wikipedia.org/wiki/Object-oriented_programming), or OOP for short, and use one core concept you must familiarize yourself with known as
+
+### Inheritance
+
+In layperson terms, inheritance allows you to create a _sub_-`class` that has all the properties of a _super_-`class`. Again, _please_ bear with me. For starters, let's think of how some contents can be described using inheritance. An item turret (e.g. <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />) can be described by listing its properties from the most niche to the most common as following:
+1. `ItemTurret`, a turret block that consumes items to shoot bullets;
+2. `Turret`, a block that has a range and can target other entities;
+3. `Block`, one of the most fundamental content type in the game, i.e. the things you build and destroy in the map; and
+4. `UnlockableContent`, common ancestor `class` that is inherited by all contents that are shown in your Core Database.
+
+> [!NOTE]
+> Some `class`es are skipped, so you will find a slightly different inheritance chain if you inspect Mindustry's code yourself.
+
+In terms of code, we can describe each item in the list as a `class` that `extends` the next item in the list. Let's cross-reference this by looking at a (trimmed) snippet of the [`ItemTurret`](https://github.com/Anuken/Mindustry/blob/663b0b87373707c1155f17e6f911ce75d1a29959/core/src/mindustry/world/blocks/defense/turrets/ItemTurret.java#L23) source code:
+```java
+//ItemTurret.java
+public class ItemTurret extends Turret{
+    public ObjectMap<Item, BulletType> ammoTypes = new OrderedMap<>();
+
+    //(trimmed) some methods that affect turrets globally
+    //          e.g., how database stats and UI bars are displayed
+
+    public class ItemTurretBuild extends TurretBuild{
+        //(trimmed) some methods that affect turret entities individually
+        //          e.g., how items are accepted by the entity and dispensed as bullets
+    }
+}
+```
+
+Notice how `ItemTurret` is the subclass inheriting the superclass `Turret`. This means all item turrets share common properties with generic turrets and, by extension, generic blocks. But, not all turrets are item turrets; subclasses like power turrets, liquid turrets, etc. also exist. To further strengthen this visualization, let's inspect some _real_ properties in some of these classes:
+| Class | Field |
+|-------|-------|
+| `ItemTurret` | `ammoTypes` |
+| `Block` | `size`, `health` |
+| `UnlockableContent` | `description`, `techNode` |
+
+Following the same inheritance chain listed earlier, we can conclude that
+- `ItemTurret`, which has a field `ammoTypes` (item-to-bullet mapping), **inherits** properties from
+- `Block`, which has fields `size` (how big the block is in tiles) and `health` (how much damage can entities of this block type withstand), **inherits** properties from
+- `UnlockableContent`, which has fields `descriptions` (information shown in the Core Database) and `techNode` (its position and connections in the Tech Tree).
+
+In other words, an `ItemTurret` is just a specialized form—a subclass—of `Block`, which itself is a subclass of `UnlockableContent`. An `ItemTurret` has a `size` and `health` fields because it **inherits** them from `Block`, as well as `description` and `techNode` because it (indirectly) **inherits** them from `UnlockableContent`.
+
+However, the reverse isn't true: an `UnlockableContent` _isn't_ necessarily a `Block` (it might be an `Item`, or a `Liquid`, etc.), and a `Block` _isn't_ necessarily an `ItemTurret` (it might be some other completely different block like power generators or walls). An `UnlockableContent` does **not** have a `size` and `health` fields. A `Block` does **not** have an `ammoTypes` field.
+
+Up until this point, this specific usage of inheritance is, in fact, exactly how every block types and block entities are defined in Mindustry.
