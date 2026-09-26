@@ -7,5 +7,5 @@ You don't necessarily need to know all of these information just to use EntityAn
 > [!NOTE]
 > If you don't really care about that, read the 2<sup>nd</sup> link straight away!
 
-1. [Constructs-of-the-game-objects](./Constructs-of-the-game-objects)
-2. [Using-EntityAnno](./Using-EntityAnno)
+1. [Constructs of the game objects](./Constructs-of-the-game-objects)
+2. [Using EntityAnno](./Using-EntityAnno)
