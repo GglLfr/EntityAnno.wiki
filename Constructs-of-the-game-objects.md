@@ -4,7 +4,7 @@
 > - Java core concepts **`(TODO)`**
 
 # Preamble
-Take a look at Mindustry's [`UnitTypes`](https://github.com/Anuken/Mindustry/blob/067c720a8817c1c9fb586c03898a7d948caaed56/core/src/mindustry/content/UnitTypes.java#L31-L95), which is where all unit types are defined. You will find something quite interesting:
+Let's say that you want to create your own `UnitType`s in Mindustry with custom logic/behavior. Take a look at Mindustry's [`UnitTypes`](https://github.com/Anuken/Mindustry/blob/067c720a8817c1c9fb586c03898a7d948caaed56/core/src/mindustry/content/UnitTypes.java#L31-L95), which is where all unit types are defined. You will find something quite interesting:
 
 > ```java
 > //mech
@@ -212,7 +212,15 @@ This is also where inheritance comes into play. Notice that
   - the **unit** component, because it **implements** `Unitc`;
   - the **legs** component, because it **implements** `Legsc`.
 
+Effectively, this means Mindustry uses a composition model for the entities that is powered with inheritance. Yes, those are also fairly big words, but you don't really need to worry about this.
+
 > [!TIP]
 > The phrase "**implements** _[`interface`]_" is basically the same with "**inherits** _[`class`]_" for our purposes. The only difference is "**inherit**" is used for `class`es, while "**implement**" is used for `interface`s.
 > 
 > It is beneficial to understand how Java `interface`s work.
+
+---
+
+Now that we know how entity composition classes work, surely you can go straight to defining your own custom `Unit` classes...
+
+...**not**! At least, not without EntityAnno! The issue is the `@EntityDef` annotation (among others) is not present at all outside of Vanilla's source code. You can't simply drop it in as a dependency either, because everything is hard-coded. Fortunately for you, EntityAnno exists to bridge this gap—it brings **all** of entity-related annotations from Vanilla into your mod, _and more!_ This Wiki will walk you through all about using EntityAnno in the [next page](./Using-EntityAnno).
