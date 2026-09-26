@@ -1,4 +1,4 @@
-# `EntityAnno`
+# EntityAnno Wiki
 Utility tools for generating [Mindustry](https://github.com/Anuken/Mindustry) custom entity component classes.
 
 ## Walkthrough
