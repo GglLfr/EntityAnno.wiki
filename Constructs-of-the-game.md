@@ -34,6 +34,8 @@ This `@EntityDef` thing is exactly that—it _**def**ines_ the _**entity** compo
 - how Mindustry's block/unit/etc. type and entity classes work; and
 - the general idea of how you can apply this for your mod.
 
+---
+
 # The "Entity"
 > [!TIP]
 > This section is not exclusive to Java—in fact, there is an entire paradigm often used in game development called [Entity Component System](https://en.wikipedia.org/wiki/Entity_component_system), or ECS for short.
@@ -71,6 +73,8 @@ Some non-exhaustive class examples:
 > This section marks where things start getting more lengthy and technical. Even though "component" is an integral part of ECS, Mindustry diverges from traditional ECS approach significantly. This article deliberately steers in the direction of how things are done in Mindustry.
 > 
 > Minimal familiarity with Java syntax and the concept of `class`es is required.
+> 
+> The first half of this section is a prerequisite which is about inheritance; if you're already comfortable with that and are knowledgeable about how type and entity `class`es are written (at least in `Block`s), skip to [this](#Composition-by-Inheritance) section.
 
 Now that we know what entities are, let's inspect them more.
 
@@ -113,14 +117,16 @@ You can probably imagine how tedious this would get. It's not exactly efficient 
 
 ### Inheritance
 
-In layperson terms, inheritance allows you to create a _sub_-`class` that has all the properties of a _super_-`class`. Again, _please_ bear with me. For starters, let's think of how some contents can be described using inheritance. An item turret (e.g. <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />) can be described by listing its properties from the most niche to the most common as following:
+In layperson terms, inheritance allows you to create a _sub_-`class` that has all the properties of a _super_-`class`. Again, _please_ bear with me. Think of inheritance as an "_is a_" relationship. For starters, let's think of how some contents can be described using inheritance. An item turret (e.g. <img height="24" align="top" alt="duo" src="https://github.com/user-attachments/assets/c05041fb-ba32-4896-943d-772f74b516b8" />) can be described by listing its properties from the most niche to the most common as following:
 1. `ItemTurret`, a turret block that consumes items to shoot bullets;
-2. `Turret`, a block that has a range and can target other entities;
+2. `Turret`, a block which can target other entities;
 3. `Block`, one of the most fundamental content type in the game, i.e. the things you build and destroy in the map; and
 4. `UnlockableContent`, common ancestor `class` that is inherited by all contents that are shown in your Core Database.
 
+This means an `ItemTurret` "_is a_" `Turret`, which itself "_is a_" `Block`, which itself "_is a_" `UnlockableContent`.
+
 > [!NOTE]
-> Some `class`es are skipped, so you will find a slightly different inheritance chain if you inspect Mindustry's code yourself.
+> Many `class`es are skipped for simplicity, so you will find a different inheritance chain if you inspect Mindustry's code yourself.
 
 In terms of code, we can describe each item in the list as a `class` that `extends` the next item in the list. Let's cross-reference this by looking at a (trimmed) snippet of the [`ItemTurret`](https://github.com/Anuken/Mindustry/blob/663b0b87373707c1155f17e6f911ce75d1a29959/core/src/mindustry/world/blocks/defense/turrets/ItemTurret.java#L23) source code:
 ```java
@@ -142,16 +148,28 @@ Notice how `ItemTurret` is the subclass inheriting the superclass `Turret`. This
 | Class | Field |
 |-------|-------|
 | `ItemTurret` | `ammoTypes` |
+| `Turret` | `shoot` |
 | `Block` | `size`, `health` |
 | `UnlockableContent` | `description`, `techNode` |
 
-Following the same inheritance chain listed earlier, we can conclude that
-- `ItemTurret`, which has a field `ammoTypes` (item-to-bullet mapping), **inherits** properties from
-- `Block`, which has fields `size` (how big the block is in tiles) and `health` (how much damage can entities of this block type withstand), **inherits** properties from
-- `UnlockableContent`, which has fields `descriptions` (information shown in the Core Database) and `techNode` (its position and connections in the Tech Tree).
+Following the same inheritance chain listed earlier, we can conclude that an `ItemTurret` is just a specialized form—a subclass—of `Turret`, and so on for `Block` and `UnlockableContent`. An `ItemTurret` has
+- an `ammoTypes` field because it itself defines that field;
+- a `shoot` field because it **inherits** them from `Turret`;
+- `size` and `health` fields because it **inherits** them from `Block`; as well as
+- `description` and `techNode` fields because it **inherits** them from `UnlockableContent`.
 
-In other words, an `ItemTurret` is just a specialized form—a subclass—of `Block`, which itself is a subclass of `UnlockableContent`. An `ItemTurret` has a `size` and `health` fields because it **inherits** them from `Block`, as well as `description` and `techNode` because it (indirectly) **inherits** them from `UnlockableContent`.
+However, the reverse isn't true:
+- an `UnlockableContent` _isn't_ necessarily a `Block` (it might be an `Item`, or a `Liquid`, etc.);
+- a `Block` _isn't_ necessarily an `Turret` (it might be some other completely different block like power generators or walls); and
+- a `Turret` _isn't_ necessarily an `ItemTurret` (it might be a power turret, a liquid turret, etc.).
 
-However, the reverse isn't true: an `UnlockableContent` _isn't_ necessarily a `Block` (it might be an `Item`, or a `Liquid`, etc.), and a `Block` _isn't_ necessarily an `ItemTurret` (it might be some other completely different block like power generators or walls). An `UnlockableContent` does **not** have a `size` and `health` fields. A `Block` does **not** have an `ammoTypes` field.
+---
 
-Up until this point, this specific usage of inheritance is, in fact, exactly how every block types and block entities are defined in Mindustry.
+Up until this point, this specific usage of inheritance is, in fact, _exactly_ how every block types and block entities are defined in Mindustry. With this knowledge, you can definitely just go ahead and make any kind of block types and entities (referred to as `Building`s) to your liking.
+
+> And the same goes for **units** and **bullets**, yes?
+
+**No**, unfortunately not. **Even less so** for bullets. Remember, this section is titled **The "Component,"** yet we haven't talked about this at all. This gets us to the last step; the actual general approach that Mindustry uses, which is
+
+### Composition by Inheritance
+
