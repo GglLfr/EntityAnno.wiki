@@ -14,7 +14,7 @@ To make this walkthrough more approachable, this Wiki will explain things by giv
 # Blueprints of Entity Components
 
 > [!NOTE]
-> This section talks in detail about how entity source files are generated, what the process is, and what the input files and parameters are. Skip to [this section](#our-own-blueprints) if you just want to go ahead and get to coding straight away.
+> This section talks about how entity source files are generated, what the process is, and what the input files and parameters are. Skip to [this section](#our-own-blueprints) if you just want to go ahead and get to coding straight away.
 
 Let's take a quick look at the [`mindustry.entities.comp`](https://github.com/Anuken/Mindustry/tree/master/core/src/mindustry/entities/comp) package. You'll find that every single class names are suffixed with `*Comp`. These are our **blueprint** component classes—they're only used during compile-time, but are effectively gone at runtime. They might as well not exist (and they in fact don't) once the project is bundled into a final `.jar` file. They do, however, generate interfaces with this naming pattern:
 | `*Comp` blueprint `class` | `*c` component `interface` |
