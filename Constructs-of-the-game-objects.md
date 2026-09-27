@@ -202,7 +202,7 @@ public class LegsUnit extends Unit implements Unitc, Legsc, ... { /* ... */ }
 and assign them automatically to the specific `UnitType` fields that requested to generate the entity classes in the first place—specifically, it sets their `constructor` field to `MechUnit::create` and `LegsUnit::create` respectively.
 
 > [!NOTE]
-> "**Generate**" here refers to source files generation. Yes, the `MechUnit` and `LegsUnit` (and others) classes are generated via compile-time. You won't find the source for these classes anywhere in Mindustry's GitHub—you _will_, however, be able to find `UnitComp`, `MechComp`, and `LegsComp`. This will be explained in detail in the next section about using EntityAnno.
+> "**Generate**" here refers to source files generation. Yes, the `MechUnit` and `LegsUnit` (and others) classes are generated via compile-time. You won't find the source for these classes anywhere in Mindustry's GitHub—you _will_, however, be able to find `UnitComp`, `MechComp`, and `LegsComp`. This will be explained in the next article about using EntityAnno.
 
 This is also where inheritance comes into play. Notice that
 - `MechUnit` has
