@@ -11,7 +11,7 @@ To make this walkthrough more approachable, this Wiki will explain things by giv
 
 ---
 
-# Blueprints to Entity Classes
+# Blueprints of Entity Components
 
 > [!NOTE]
 > This section talks in detail about how entity source files are generated, what the process is, and what the input files and parameters are. Skip to [this section](#our-own-blueprints) if you just want to go ahead and get to coding straight away.
