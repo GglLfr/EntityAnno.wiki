@@ -24,10 +24,7 @@ Let's take a quick look at the [`mindustry.entities.comp`](https://github.com/An
 | `class LegsComp` | `interface Legsc` |
 | `class BuildingComp` | `interface Buildingc` |
 
-> [!Note]
-> Notice that, in the package viewed earlier, all component classes are `abstract` _and_ annotated with `@Component`. More on this in the next section.
-
-The blueprints, which will be gone at runtime, are used to generate component interfaces which _do_ exist at runtime. These are the same interfaces used by the [Composition by Inheritance](./Constructs-of-the-game-objects#composition-by-inheritance) pattern described previously. If you analyze the interface files and compare them to their respective blueprint sources, you'll notice that the interfaces only contain body-less functions that exist in the blueprint. More on this later.
+The blueprints, which will be gone at runtime, are used to generate component interfaces which _do_ exist at runtime. These are the same interfaces used by the [Composition by Inheritance](./Constructs-of-the-game-objects#composition-by-inheritance) pattern described previously. The interface files only contain body-less functions that exist in the blueprints.
 
 These interfaces are also the ones used by the `@EntityDef` annotation, which when e.g. used like
 > ```java
@@ -35,7 +32,7 @@ These interfaces are also the ones used by the `@EntityDef` annotation, which wh
 > ... @EntityDef({Unitc.class, Mechc.class}) ...
 > ```
 
-will take `Unitc` and `Mechc` and generate `MechUnit`. Specifically, `MechUnit` is a concrete (non-`abstract`) `class` that _implements_ `Unitc` and `Mechc` interfaces. However, that is not all; the _sources_ from both `MechComp` and `UnitComp` blueprints are **merged** as well. For example, the `void approach(Vec2)` method, which in `UnitComp` is defined as
+will take `Unitc` and `Mechc` and generate `MechUnit`. Specifically, `MechUnit` is a concrete (non-`abstract`) `class` that _implements_ `Unitc` and `Mechc` interfaces. However, that is not all; the _sources_ from both `MechComp` and `UnitComp` blueprints are **merged** as well. _For example_, the `void approach(Vec2)` method, which in `UnitComp` is defined as
 > ```java
 > //UnitComp.java
 > public void approach(Vec2 vector){
@@ -78,7 +75,7 @@ public void approach(Vec2 vector){
 And that's exactly how entities with **unit** + **mech** components are defined.
 
 > [!NOTE]
-> The usage of `@Override` annotation isn't critically important, but it does have its uses here (aside from idiomatic Java OOP). More on this in the next section.
+> The usage of the `@Override` annotation isn't critically important, but it does have its uses here (aside from idiomatic Java OOP), which is basically saying that the actual method is defined by some component **dependency**. More on this in the next section.
 
 # Our Own Blueprints
 
@@ -111,6 +108,15 @@ abstract class ExitComp implements Healthc{
 }
 ```
 and try building the project. If everything went smoothly, your project should compile successfully and there should now be a `Exitc` interface in the package `mod.gen`. You can confirm this by navigating to the `Exitc` file through your IDE, or manually by navigating to the `build/generated/sources/annotationProcessor/java/main/mod/gen` directory.
+
+There are some important things to note, namely
+- the `@EntityComponent`, which tells EntityAnno that this class is a blueprint and generate `Exitc;
+- `implements Healthc`, which tells EntityAnno that `HealthComp` is a component **dependency**; and
+- `@Override public void killed()`, which adds our own behavior hooked to the `killed()` method. That method itself is _defined by_ `HealthComp`, which is why it needs to be added as a dependency in the first place.
+
+The component **dependencies** part is especially important. This tells the composition pattern that "_has **exit** component_" implies "_has **health** component_." In inheritance terms, `implements Exitc` will imply `implements Healthc`. This is important because oftentimes components only want to add to existing behaviors instead of defining a new behavior; in our case, we want to add a new logic—exiting Mindustry—into an existing "when killed" behavior defined by `Healthc`.
+
+The `@Override` annotation makes this distinction clearer, although its meaning changes from the usual "override superclass method" into "merge new logic with existing method from another component."
 
 > [!NOTE]
 > EntityAnno uses `@EntityComponent` for blueprints, as opposed to Vanilla's `@Component`.
@@ -147,3 +153,9 @@ public class YourMod extends Mod{
 }
 ```
 
+> [!IMPORTANT]
+> What `EntityRegistry.registerUnits()` does in this case is basically equivalent to `YourMod.exitingUnit.constructor = ExitMechUnit::create`. This is also why there is no `constructor`-setting code in Vanilla; because the code that does it is generated. This is also why it is **very important** to call that method **after all units are `new`ly created**, otherwise your mod will crash due to null-pointer exceptions.
+
+Now, try compiling and installing the mod. My template makes this easy by simply running `gradlew install`, which will compile the mod and automatically install the mod's `.jar` file into Mindustry's `mods` folder. Using a utility mod of your choice, or using the console directly, try spawning the unit and kill it. It should make the game close.
+
+If you've gotten this far, congratulations, you now have all the tools necessary to create custom unit behaviors. However, this is only the surface of what EntityAnno offers to you. The [next page](./Depths-of-EntityAnno) is a **very technical**, in-depth usage guide on every single annotations that EntityAnno defines for you.
