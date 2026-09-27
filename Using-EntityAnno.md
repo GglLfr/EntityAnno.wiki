@@ -24,7 +24,7 @@ Let's take a quick look at the [`mindustry.entities.comp`](https://github.com/An
 | `class LegsComp` | `interface Legsc` |
 | `class BuildingComp` | `interface Buildingc` |
 
-The blueprints, which will be gone at runtime, are used to generate component interfaces which _do_ exist at runtime. These are the same interfaces used by the [Composition by Inheritance](./Constructs-of-the-game-objects#composition-by-inheritance) pattern described previously. The interface files only contain body-less functions that exist in the blueprints.
+The blueprints, which will be gone at runtime, are used to generate component interfaces which _do_ exist at runtime. These are the same interfaces used by the [Composition by Inheritance](./The-game-objects#composition-by-inheritance) pattern described previously. The interface files only contain body-less functions that exist in the blueprints.
 
 These interfaces are also the ones used by the `@EntityDef` annotation, which when e.g. used like
 > ```java
