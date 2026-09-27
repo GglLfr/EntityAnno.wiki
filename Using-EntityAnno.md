@@ -110,7 +110,7 @@ abstract class ExitComp implements Healthc{
 and try building the project. If everything went smoothly, your project should compile successfully and there should now be a `Exitc` interface in the package `mod.gen`. You can confirm this by navigating to the `Exitc` file through your IDE, or manually by navigating to the `build/generated/sources/annotationProcessor/java/main/mod/gen` directory.
 
 There are some important things to note, namely
-- the `@EntityComponent`, which tells EntityAnno that this class is a blueprint and generate `Exitc;
+- the `@EntityComponent`, which tells EntityAnno that this class is a blueprint and generate `Exitc`;
 - `implements Healthc`, which tells EntityAnno that `HealthComp` is a component **dependency**; and
 - `@Override public void killed()`, which adds our own behavior hooked to the `killed()` method. That method itself is _defined by_ `HealthComp`, which is why it needs to be added as a dependency in the first place.
 
