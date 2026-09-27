@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> This page assumes you possess some minimal degree of knowledge of Java modding. If you don't, refer to these articles **`(TODO)`**:
+> This page assumes you possess some minimal degree of knowledge of Java modding. If you don't, refer to these articles:
 > - Setting up a Mindustry Java mod **`(TODO)`**
 > - Java core concepts **`(TODO)`**
 
