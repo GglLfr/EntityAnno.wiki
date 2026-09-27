@@ -1,7 +1,7 @@
 > [!IMPORTANT]
 > This page assumes you possess some minimal degree of knowledge of Java modding. If you don't, refer to these articles:
-> - Setting up a Mindustry Java mod **`(TODO)`**
-> - Java core concepts **`(TODO)`**
+> - [Setting up a Java mod](./Setting-up-a-Java-mod)
+> - [Java core concepts](./Java-core-concepts)
 
 # Preamble
 Let's say that you want to create your own `UnitType`s in Mindustry with custom logic/behavior. Take a look at Mindustry's [`UnitTypes`](https://github.com/Anuken/Mindustry/blob/067c720a8817c1c9fb586c03898a7d948caaed56/core/src/mindustry/content/UnitTypes.java#L31-L95), which is where all unit types are defined. You will find something quite interesting:
