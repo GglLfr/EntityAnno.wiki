@@ -112,7 +112,7 @@ and try building the project. If everything went smoothly, your project should c
 There are some important things to note, namely
 - the `@EntityComponent`, which tells EntityAnno that this class is a blueprint and generate `Exitc`;
 - `implements Healthc`, which tells EntityAnno that `HealthComp` is a component **dependency**; and
-- `@Override public void killed()`, which adds our own behavior hooked to the `killed()` method. That method itself is _defined by_ `HealthComp`, which is why it needs to be added as a dependency in the first place.
+- `@Override public void killed()`, which adds our own behavior hooked to the `killed()` method.
 
 The component **dependencies** part is especially important. This tells the composition pattern that "_has **exit** component_" implies "_has **health** component_." In inheritance terms, `implements Exitc` will imply `implements Healthc`. This is important because oftentimes components only want to add to existing behaviors instead of defining a new behavior; in our case, we want to add a new logic—exiting Mindustry—into an existing "when killed" behavior defined by `Healthc`.
 
