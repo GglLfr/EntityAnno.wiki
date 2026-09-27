@@ -15,5 +15,5 @@ These pages will talk about
 
 ## Walkthrough
 
-1. [Constructs of the game objects](./Constructs-of-the-game-objects)
+1. [The game objects](./The-game-objects)
 2. [Using EntityAnno](./Using-EntityAnno)
