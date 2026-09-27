@@ -20,7 +20,7 @@ If you've ever done (H)JSON modding, most likely you've written `type: mech` and
 
 Similarly in JS modding, this is done by setting `constructor` field to `() => MechUnit.create()` and `() => LegsUnit.create()`, or some `EntityMapping` shenanigans to create custom unit classes.
 
-Notice that, however, **none of these** are present in _Vanilla code's_ `UnitTypes.java` source file. There is no setting `type` nor `constructor`. If you don't believe me, be my guest and Ctrl+F "constructor" in the code and ponder about the "0 matches" shown in your search bar. Instead, the only things remotely close to the notion of "mech units" and "legs units" are these funny-looking code:
+Notice that, however, **none of these** are present in _Vanilla code's_ `UnitTypes.java` source file. There is no setting `type` nor `constructor`. If you don't believe me, be my guest and Ctrl+F "constructor" in the code and ponder about the "0 matches" shown in your search bar. Instead, the only things remotely close to the notion of "mech units" and "legs units" is this funny-looking code:
 > ```java
 > //mech
 > ... @EntityDef({Unitc.class, Mechc.class}) ...
