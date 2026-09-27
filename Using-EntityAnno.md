@@ -154,7 +154,9 @@ public class YourMod extends Mod{
 ```
 
 > [!IMPORTANT]
-> What `EntityRegistry.registerUnits()` does in this case is basically equivalent to `YourMod.exitingUnit.constructor = ExitMechUnit::create`. This is also why there is no `constructor`-setting code in Vanilla; because the code that does it is generated. This is also why it is **very important** to call that method **after all units are `new`ly created**, otherwise your mod will crash due to null-pointer exceptions.
+> What `EntityRegistry.registerUnits()` does in this case is basically equivalent to `YourMod.exitingUnit.constructor = ExitMechUnit::create`, therefore it is **very important** to call that method **after all units are `new`ly created**, otherwise your mod will crash due to null-pointer exceptions.
+> 
+> This is also why there is no `constructor`-setting code in Vanilla; because the code that does it is generated.
 
 Now, try compiling and installing the mod. My template makes this easy by simply running `gradlew install`, which will compile the mod and automatically install the mod's `.jar` file into Mindustry's `mods` folder. Using a utility mod of your choice, or using the console directly, try spawning the unit and kill it. It should make the game close.
 
