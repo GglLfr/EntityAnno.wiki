@@ -223,4 +223,4 @@ Effectively, this means Mindustry uses a composition model for the entities that
 
 Now that we know how entity composition classes work, surely you can go straight to defining your own custom `Unit` classes...
 
-...**not**! At least, not without EntityAnno! The issue is the `@EntityDef` annotation (among others) is not present at all outside of Vanilla's source code. You can't simply drop it in as a dependency either, because everything is hard-coded. Fortunately for you, EntityAnno exists to bridge this gap—it brings **all** of entity-related annotations from Vanilla into your mod, _and more!_ This Wiki will walk you through all about using EntityAnno in the [next page](./Using-EntityAnno).
+...**not**! The issue is the `@EntityDef` annotation (among others) is not present at all outside of Vanilla's source code. You can't simply drop it in as a dependency either, because everything is hard-coded. Fortunately for you, EntityAnno exists to bridge this gap—it brings **all** of entity-related annotations from Vanilla into your mod, _and more!_ This Wiki will walk you through all about using EntityAnno in the [next page](./Using-EntityAnno).
