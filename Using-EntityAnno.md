@@ -154,7 +154,7 @@ public class YourMod extends Mod{
 ```
 
 > [!IMPORTANT]
-> What `EntityRegistry.registerUnits()` does in this case is basically equivalent to `YourMod.exitingUnit.constructor = ExitMechUnit::create`, therefore it is **very important** to call that method **after all units are `new`ly created**, otherwise your mod will crash due to null-pointer exceptions.
+> What `EntityRegistry.registerUnits()` does in this case is basically equivalent to `YourMod.exitingUnit.constructor = ExitMechUnit::create`, therefore it is **very important** to call that method **after all units are `new`ly created**, otherwise it'll fail to set the constructor due to the unit type fields still being `null`.
 > 
 > This is also why there is no `constructor`-setting code in Vanilla; because the code that does it is generated.
 
