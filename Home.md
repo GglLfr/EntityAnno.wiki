@@ -15,5 +15,6 @@ These pages will talk about
 
 ## Walkthrough
 
-1. [The game objects](./The-game-objects)
-2. [Using EntityAnno](./Using-EntityAnno)
+1. [Setting up a Java mod](./Setting-up-a-Java-mod)
+2. [The game objects](./The-game-objects)
+3. [Using EntityAnno](./Using-EntityAnno)
